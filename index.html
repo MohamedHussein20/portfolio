@@ -2189,14 +2189,17 @@
 
     <!-- EmailJS SDK -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    
-    <!-- Configuration (Not tracked by Git) -->
-    <script src="config.js"></script>
 
     <!-- AOS Library -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
     <script>
+        const EMAILJS_CONFIG = {
+            PUBLIC_KEY: "MAXrh9t5E5SjcIJxv",
+            SERVICE_ID: "service_o43g8va",
+            TEMPLATE_ID: "template_h9z0x6w"
+        };
+
         // Initialize EmailJS
         emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
 
