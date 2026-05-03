@@ -2147,20 +2147,20 @@
                 </div>
 
                 <div class="contact-right">
-                    <form class="contact-form">
+                    <form class="contact-form" id="contact-form">
                         <div class="form-group">
                             <label for="name">Name</label>
-                            <input type="text" id="name" placeholder="Your name" required>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
                         </div>
                         <div class="form-group">
                             <label for="email">Email</label>
-                            <input type="email" id="email" placeholder="your@email.com" required>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" placeholder="Your message..." rows="5" required></textarea>
+                            <textarea id="message" name="message" placeholder="Your message..." rows="5" required></textarea>
                         </div>
-                        <button type="submit" class="btn-submit">✈️ Send Message</button>
+                        <button type="submit" class="btn-submit" id="submit-btn">✈️ Send Message</button>
                     </form>
                 </div>
             </div>
@@ -2187,10 +2187,19 @@
         <button class="scroll-to-top" id="scrollToTop">↑</button>
     </div>
 
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <!-- Configuration (Not tracked by Git) -->
+    <script src="config.js"></script>
+
     <!-- AOS Library -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
     <script>
+        // Initialize EmailJS
+        emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+
         // Initialize AOS with enhanced settings
         AOS.init({
             duration: 1000,
@@ -2392,6 +2401,50 @@
                 document.body.style.animationPlayState = 'running';
             }
         });
+
+        // Handle Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitBtn = document.getElementById('submit-btn');
+                const originalText = submitBtn.innerHTML;
+                
+                // Show loading state
+                submitBtn.innerHTML = '<span class="spinner" style="width: 16px; height: 16px; border-width: 2px; border-top-color: white; display: inline-block; margin-right: 8px;"></span> Sending...';
+                submitBtn.style.opacity = '0.7';
+                submitBtn.style.cursor = 'wait';
+                submitBtn.disabled = true;
+
+                emailjs.sendForm(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, this)
+                    .then(() => {
+                        submitBtn.innerHTML = '✅ Message Sent!';
+                        submitBtn.style.backgroundColor = '#10b981'; // Success green
+                        this.reset();
+                        
+                        setTimeout(() => {
+                            submitBtn.innerHTML = originalText;
+                            submitBtn.style.backgroundColor = '';
+                            submitBtn.style.opacity = '1';
+                            submitBtn.style.cursor = 'pointer';
+                            submitBtn.disabled = false;
+                        }, 3000);
+                    }, (error) => {
+                        console.error('EmailJS Error:', error);
+                        submitBtn.innerHTML = '❌ Failed to send';
+                        submitBtn.style.backgroundColor = '#ef4444'; // Error red
+                        
+                        setTimeout(() => {
+                            submitBtn.innerHTML = originalText;
+                            submitBtn.style.backgroundColor = '';
+                            submitBtn.style.opacity = '1';
+                            submitBtn.style.cursor = 'pointer';
+                            submitBtn.disabled = false;
+                        }, 3000);
+                    });
+            });
+        }
     </script>
 
 </body>
