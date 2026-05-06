@@ -2158,7 +2158,8 @@
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" name="message" placeholder="Your message..." rows="5" required></textarea>
+                            <textarea id="message" name="message" placeholder="Your message..." rows="5"
+                                required></textarea>
                         </div>
                         <button type="submit" class="btn-submit" id="submit-btn">✈️ Send Message</button>
                     </form>
@@ -2171,7 +2172,7 @@
             <div class="footer-content">
                 <div class="footer-links">
                     <a href="https://github.com/MohamedHussein20" target="_blank">GitHub</a>
-                    <a href="https://linkedin.com/in/MohamedHussein20" target="_blank">LinkedIn</a>
+                    <a href="https://www.linkedin.com/in/mohamed-hussein-233236294/" target="_blank">LinkedIn</a>
                     <a href="mailto:your-email@example.com">Email</a>
                     <a href="#top">Back to Top</a>
                 </div>
@@ -2408,12 +2409,12 @@
         // Handle Contact Form Submission
         const contactForm = document.getElementById('contact-form');
         if (contactForm) {
-            contactForm.addEventListener('submit', function(e) {
+            contactForm.addEventListener('submit', function (e) {
                 e.preventDefault();
-                
+
                 const submitBtn = document.getElementById('submit-btn');
                 const originalText = submitBtn.innerHTML;
-                
+
                 // Show loading state
                 submitBtn.innerHTML = '<span class="spinner" style="width: 16px; height: 16px; border-width: 2px; border-top-color: white; display: inline-block; margin-right: 8px;"></span> Sending...';
                 submitBtn.style.opacity = '0.7';
@@ -2425,7 +2426,7 @@
                         submitBtn.innerHTML = '✅ Message Sent!';
                         submitBtn.style.backgroundColor = '#10b981'; // Success green
                         this.reset();
-                        
+
                         setTimeout(() => {
                             submitBtn.innerHTML = originalText;
                             submitBtn.style.backgroundColor = '';
@@ -2437,7 +2438,7 @@
                         console.error('EmailJS Error:', error);
                         submitBtn.innerHTML = '❌ Failed to send';
                         submitBtn.style.backgroundColor = '#ef4444'; // Error red
-                        
+
                         setTimeout(() => {
                             submitBtn.innerHTML = originalText;
                             submitBtn.style.backgroundColor = '';
